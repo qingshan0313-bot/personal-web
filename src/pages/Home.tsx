@@ -19,7 +19,7 @@ import {
   Play
 } from 'lucide-react';
 import { worksData, workImage, workImageSrcSet, mediaBadge } from '../data/works';
-import { toolsData } from '../data/tools';
+import { frameTool, toolsData } from '../data/tools';
 import ToolCard from '../components/ToolCard';
 import { useNearViewport } from '../hooks/useNearViewport';
 
@@ -217,7 +217,7 @@ export default function Home() {
                 </div>
                 <div className="leading-tight">
                   <p className="text-[11px] text-white/50 font-medium tracking-wide">当前据点</p>
-                  <p className="text-[15px] font-semibold">武汉 · 数据互动</p>
+                  <p className="text-[15px] font-semibold">上海 · 作业帮</p>
                 </div>
               </div>
             </div>
@@ -279,21 +279,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AE Tools */}
+      {/* Self-developed Tools */}
       <section id="tools" className="space-y-12 scroll-mt-28">
-        <SectionHeader eyebrow="Tools" title="自研 AE 插件" />
+        <SectionHeader eyebrow="Tools" title="自研工具" />
 
-        {/* 卡片排版开销大，滚到附近才挂载；挂载前用实测高度占位，避免下方内容跳动 */}
-        <div
-          ref={toolsRef}
-          data-tools-grid
-          className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 ${toolsNear ? '' : 'min-h-[1280px] md:min-h-[631px] lg:min-h-[666px]'}`}
-        >
-          {toolsNear && toolsData.map((tool, i) => (
-            <motion.div key={tool.id} {...reveal(i * 0.08)} className="h-full">
-              <ToolCard tool={tool} />
-            </motion.div>
-          ))}
+        <div className="space-y-6 md:space-y-7">
+          {/* 插件截图滚到附近才挂载，提前为两张卡片预留高度。 */}
+          <div
+            ref={toolsRef}
+            data-tools-grid
+            className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 ${toolsNear ? '' : 'min-h-[1280px] md:min-h-[631px] lg:min-h-[666px]'}`}
+          >
+            {toolsNear && toolsData.map((tool, i) => (
+              <motion.div key={tool.id} {...reveal(i * 0.08)} className="h-full">
+                <ToolCard tool={tool} />
+              </motion.div>
+            ))}
+          </div>
+          <motion.div {...reveal()}>
+            <ToolCard tool={frameTool} />
+          </motion.div>
         </div>
       </section>
 
@@ -399,7 +404,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-[12px] text-white/45">当前位置</p>
-                    <p className="font-semibold">中国，武汉</p>
+                    <p className="font-semibold">中国，上海</p>
                   </div>
                 </div>
               </div>

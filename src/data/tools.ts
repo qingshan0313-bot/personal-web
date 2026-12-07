@@ -1,4 +1,4 @@
-// 自研 AE 插件。截图放在 public/images/tools/，由真实插件界面截取
+// 自研工具。插件截图放在 public/images/tools/，由真实界面截取
 export interface ToolShot {
   thumb: string; // 卡片缩略图（16:9，从截图顶部裁出）
   srcSet: string;
@@ -13,9 +13,10 @@ export interface Tool {
   name: string;
   category: string;
   tagline: string;
-  shot: ToolShot;
+  shot?: ToolShot;
   features: string[];
-  stats: { value: string; label: string }[];
+  stats?: { value: string; label: string }[];
+  url?: string;
 }
 
 export const toolsData: Tool[] = [
@@ -70,3 +71,17 @@ export const toolsData: Tool[] = [
     ],
   },
 ];
+
+export const frameTool: Tool = {
+  id: "frame",
+  name: "Frame 素材工具台",
+  category: "Google Cloud 版",
+  tagline: "在浏览器里批量处理视频和图片，从素材整理到广告成片导出。",
+  features: [
+    "批量混剪：预先裁切素材，将片头与成片按顺序或组合拼接",
+    "视频居中：批量调整画幅、主体占比和背景，适配横竖屏",
+    "素材命名：按模板批量重命名，也可用 AI 分析画面辅助命名",
+    "动画制作：制作对话打字、倒计时和选项动画，导出常用视频格式",
+  ],
+  url: "https://framestudiobyqs.cloud.run/",
+};
