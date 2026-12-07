@@ -17,6 +17,7 @@ export interface Tool {
   features: string[];
   stats?: { value: string; label: string }[];
   url?: string;
+  preview?: { src: string; alt: string; width: number; height: number };
 }
 
 export const toolsData: Tool[] = [
@@ -84,4 +85,10 @@ export const frameTool: Tool = {
     "动画制作：制作对话打字、倒计时和选项动画，导出常用视频格式",
   ],
   url: "https://framestudiobyqs.cloud.run/",
+  preview: {
+    src: "/images/tools/frame-home.jpg",
+    alt: "Frame 素材工具台主页，含工作台入口和视频画幅预览",
+    width: 1424,
+    height: 525,
+  },
 };

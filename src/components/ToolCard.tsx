@@ -8,10 +8,10 @@ import { Tool } from '../data/tools';
 export default function ToolCard({ tool }: { tool: Tool }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  const { shot, stats, url } = tool;
+  const { shot, stats, url, preview } = tool;
 
   return (
-    <div className="glass h-full rounded-[2rem] p-2.5">
+    <div className={`glass h-full rounded-[2rem] p-2.5 ${preview ? 'md:grid md:grid-cols-2 md:items-center' : ''}`}>
       {shot && (
         <button
           type="button"
@@ -40,6 +40,21 @@ export default function ToolCard({ tool }: { tool: Tool }) {
         </button>
       )}
 
+      {preview && url && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative block overflow-hidden rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+        >
+          <img {...preview} loading="lazy" decoding="async" className="block h-auto w-full" />
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-2 text-xs font-medium text-white transition-colors group-hover:bg-black">
+            打开网页版
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </a>
+      )}
+
       <div className="px-4 pt-5 pb-4 space-y-5">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -53,7 +68,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
           <p className="text-white/55 text-[15px]">{tool.tagline}</p>
         </div>
 
-        <ul className={`grid gap-3 ${shot ? '' : 'md:grid-cols-2 md:gap-x-8'}`}>
+        <ul className="grid gap-3">
           {tool.features.map(feature => (
             <li key={feature} className="flex items-start gap-3 text-white/75 text-[14px] leading-relaxed">
               <span className="mt-0.5 w-5 h-5 rounded-full icon-tile flex items-center justify-center shrink-0">
@@ -74,7 +89,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
             ))}
           </div>
         )}
-        {url && (
+        {url && !preview && (
           <a
             href={url}
             target="_blank"

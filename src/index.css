@@ -44,8 +44,6 @@ body {
       rgba(255, 255, 255, 0.04) 50%,
       rgba(255, 255, 255, 0.02) 100%
     );
-    backdrop-filter: blur(28px) saturate(170%);
-    -webkit-backdrop-filter: blur(28px) saturate(170%);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
       0 30px 60px -30px rgba(0, 0, 0, 0.7),
@@ -189,7 +187,7 @@ body {
     will-change: transform;
   }
   .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url('/images/grain.png');
     opacity: 0.045;
   }
 }
@@ -217,7 +215,6 @@ body {
 
 /* 不支持 backdrop-filter 的浏览器退回到不透明深色面板 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
   .glass-strong {
     background: rgba(24, 20, 38, 0.94);
   }

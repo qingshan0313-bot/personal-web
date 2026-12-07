@@ -3,10 +3,9 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import {
   MapPin,
-  Target,
-  Waves,
-  Heart,
   BrainCircuit,
+  Clapperboard,
+  Code2,
   Film,
   Box,
   Camera,
@@ -16,7 +15,9 @@ import {
   Mail,
   CheckCircle,
   Loader2,
-  Play
+  Play,
+  Workflow,
+  Wrench
 } from 'lucide-react';
 import { worksData, workImage, workImageSrcSet, mediaBadge } from '../data/works';
 import { frameTool, toolsData } from '../data/tools';
@@ -41,55 +42,65 @@ function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-const PHILOSOPHY = [
+const CAPABILITIES = [
   {
-    icon: Target,
-    title: "迭代精度",
-    desc: "卓越并非偶然。我采用严谨的迭代工作流，确保每一个像素、每一帧动画都达到最高标准。"
+    icon: Clapperboard,
+    title: "海外视频制作",
+    desc: "用 Figma 和 After Effects 协作制作买量视频，结合 AI 生成真人与动漫片头，并根据素材数据迭代创意。"
   },
   {
-    icon: Waves,
-    title: "流体探索",
-    desc: "媒介是动态的。我的创作方法拥抱数字工具的流动性，在不断变化的技术边界中寻找新的表达方式。"
+    icon: Wrench,
+    title: "制作工具开发",
+    desc: "把素材换源、批量命名和资源检索做成 AE 插件，把视频粗剪和常用动画集中到 Frame 网页工作台。"
   },
   {
-    icon: Heart,
-    title: "人文共鸣",
-    desc: "技术仅仅是载体。我们的目标始终是唤起内心深处的人文共鸣，创造有温度的数字体验。"
+    icon: Workflow,
+    title: "AI 内容自动化",
+    desc: "用 Google Opal 搭建内容生成 Agent，按主题和受众拆分任务，并行生成适配不同平台的内容和结构化网页。"
   }
 ];
 
 const MILESTONES = [
   {
-    date: "2026.3 — 至今",
-    role: "海外增长视频设计师",
+    date: "2026.11 — 至今",
+    role: "海外素材设计",
+    company: "数尺信息科技（上海）有限公司 · 作业帮上海主体",
+    desc: "为 PolyBuzz 制作面向海外用户的 AI 情感陪伴素材，并开发包含 AI Agent 的素材工作台，部署到 Google Cloud 与 ChatGPT Sites。"
+  },
+  {
+    date: "2026.03 — 2026.11",
+    role: "海外增长视频设计",
     company: "北京数驱互动科技有限公司",
-    desc: "运用各类AI工具，Figma To AE工作流制作精良视频，赋能海外市场增长。"
+    desc: "负责海外游戏买量视频，连续六个月取得消耗总量和增量双第一。将 AI 片头工作流整理为团队文档，开发 AE 提效插件并主导共享素材库搭建。"
   },
   {
-    date: "2025.3 — 2026.2",
-    role: "新媒体专家",
+    date: "2026.01 — 2026.04",
+    role: "海外视频剪辑（兼职）",
+    company: "深圳普吉特湾投资咨询有限公司",
+    desc: "为西雅图房产创作者 Maggie 剪辑短视频。用 Google AI Studio 搭建辅助文案和画面策划的 Agent，视频产出效率提高 50%。"
+  },
+  {
+    date: "2025.03 — 2026.03",
+    role: "新媒体编导（拍摄剪辑）",
     company: "武汉纵达骐家房地产经纪有限公司",
-    desc: "0-1创作多个百万级播放量作品，成功打造10W+粉丝IP矩阵。"
-  },
-  {
-    date: "2024.6 — 2024.8",
-    role: "虚幻引擎地图编辑",
-    company: "独立项目 / 实习",
-    desc: "使用虚幻5引擎制作引人入胜的游戏画面与场景构建。"
+    desc: "从零孵化抖音房产达人，「老刘选房」账号全网粉丝超过 10 万。负责开发商宣传片和官方房产直播，带领团队建立直播切片矩阵。"
   }
 ];
 
 const TOOLS = [
-  { name: "Stable Diffusion", icon: BrainCircuit },
   { name: "After Effects", icon: Film },
+  { name: "Figma", icon: Figma },
+  { name: "剪映 / DaVinci Resolve", icon: Clapperboard },
   { name: "Unreal Engine 5", icon: Box },
-  { name: "Cinema 4D / 3ds Max", icon: Camera },
-  { name: "Figma", icon: Figma }
+  { name: "Gemini / Google AI Studio", icon: BrainCircuit },
+  { name: "Codex / Claude / Cursor", icon: Code2 },
+  { name: "ComfyUI / Stable Diffusion", icon: Workflow },
+  { name: "Cinema 4D / 3ds Max", icon: Camera }
 ];
 
 export default function Home() {
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [workRef, workNear] = useNearViewport<HTMLDivElement>('300px 0px');
   const [toolsRef, toolsNear] = useNearViewport<HTMLDivElement>();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -145,22 +156,21 @@ export default function Home() {
             transition={{ duration: 1.1, ease: EASE, delay: 0.08 }}
             className="text-[3.4rem] leading-[1.02] sm:text-7xl lg:text-[6.5rem] font-bold tracking-[-0.02em]"
           >
-            塑造数字<br />
-            叙事的<br />
-            <span className="text-gradient">未来。</span>
+            肖青山
+            <span className="text-gradient block mt-3 text-[2.65rem] sm:text-6xl">AI + 视觉设计</span>
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.75, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.2 }}
             className="space-y-4 max-w-xl"
           >
             <p className="text-xl md:text-2xl font-medium tracking-tight text-white/90 leading-snug">
-              25届应届生，擅长AI+视觉呈现，具备全球视野，赋能海内外优质项目。
+              在上海从事海外素材设计，为 PolyBuzz 制作 AI 情感陪伴内容。
             </p>
             <p className="text-white/50 leading-relaxed text-[17px]">
-              通过将技术精准度与流动的创意探索相结合，将复杂的数据和抽象概念转化为沉浸式的数字体验。
+              我做海外游戏买量视频，也开发制作团队日常使用的工具。常用工作流涵盖 AI 分镜、Figma 到 After Effects 动效制作和素材批量交付。
             </p>
           </motion.div>
 
@@ -229,7 +239,7 @@ export default function Home() {
       <section id="work" className="space-y-12 scroll-mt-28">
         <SectionHeader eyebrow="Selected Work" title="精选作品" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7">
+        <div ref={workRef} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7">
           {worksData.map((work, i) => (
             <motion.div key={work.id} {...reveal((i % 2) * 0.08)}>
               <Link
@@ -237,17 +247,19 @@ export default function Home() {
                 className="glass group block rounded-[2rem] p-2.5 hover:-translate-y-1.5 transition-transform duration-700 ease-spring"
               >
                 <div className="relative aspect-video rounded-[1.5rem] overflow-hidden">
-                  <img
-                    src={workImage(work.image, 800)}
-                    srcSet={workImageSrcSet(work.image)}
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    width={800}
-                    height={450}
-                    loading="lazy"
-                    decoding="async"
-                    alt={work.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1.2s] ease-spring"
-                  />
+                  {workNear && (
+                    <img
+                      src={workImage(work.image, 800)}
+                      srcSet={workImageSrcSet(work.image)}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
+                      alt={work.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1.2s] ease-spring"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   <span className="glass glass-strong absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] font-medium text-white/90">
                     {work.category}
@@ -302,12 +314,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Design Philosophy */}
+      {/* Capabilities */}
       <section id="about" className="space-y-12 scroll-mt-28">
-        <SectionHeader eyebrow="Philosophy" title="设计哲学" />
+        <SectionHeader eyebrow="Capabilities" title="专业能力" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {PHILOSOPHY.map(({ icon: Icon, title, desc }, i) => (
+          {CAPABILITIES.map(({ icon: Icon, title, desc }, i) => (
             <motion.div key={title} {...reveal(i * 0.08)} className="h-full">
               <div className="glass h-full rounded-[2rem] p-8 space-y-5">
                 <div className={`w-12 h-12 rounded-2xl icon-tile flex items-center justify-center`}>
@@ -323,7 +335,7 @@ export default function Home() {
 
       {/* Career Milestones */}
       <section className="space-y-12">
-        <SectionHeader eyebrow="Experience" title="职业里程碑" />
+        <SectionHeader eyebrow="Experience" title="工作经历" />
 
         <motion.div {...reveal()}>
           <div className="glass rounded-[2rem] px-6 md:px-10 divide-y divide-white/[0.08]">
@@ -352,12 +364,12 @@ export default function Home() {
 
       {/* Toolbox */}
       <section className="space-y-12">
-        <SectionHeader eyebrow="Toolbox" title="工具箱" />
+        <SectionHeader eyebrow="Toolbox" title="常用软件" />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {TOOLS.map(({ name, icon: Icon }, i) => (
             <motion.div key={name} {...reveal(i * 0.05)}>
-              <div className="glass group rounded-[1.75rem] p-6 flex flex-col items-center text-center gap-4 hover:-translate-y-1 transition-transform duration-500 ease-spring">
+              <div className="glass group h-full rounded-[1.75rem] p-5 sm:p-6 flex flex-col items-center text-center gap-4 hover:-translate-y-1 transition-transform duration-500 ease-spring">
                 {/* 做成 App 图标的样子 */}
                 <div className={`w-14 h-14 rounded-[1.1rem] icon-tile flex items-center justify-center group-hover:scale-105 transition-transform duration-500 ease-spring`}>
                   <Icon className="w-7 h-7 text-white" />

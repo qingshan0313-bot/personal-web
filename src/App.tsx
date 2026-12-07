@@ -3,14 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import AmbientBackground from './components/AmbientBackground';
 import { useGlassSpotlight } from './hooks/useGlassSpotlight';
 import Home from './pages/Home';
-import WorkDetail from './pages/WorkDetail';
+
+const WorkDetail = lazy(() => import('./pages/WorkDetail'));
 
 function ScrollToHash() {
   const location = useLocation();
@@ -125,7 +126,11 @@ function Shell() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/work/:id" element={<WorkDetail />} />
+        <Route path="/work/:id" element={
+          <Suspense fallback={<div className="min-h-[65vh]" />}>
+            <WorkDetail />
+          </Suspense>
+        } />
       </Routes>
 
       <footer className="relative z-10 max-w-6xl mx-auto px-6 pb-10">
