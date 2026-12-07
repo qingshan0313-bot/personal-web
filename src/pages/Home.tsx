@@ -308,7 +308,7 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          <motion.div {...reveal()}>
+          <motion.div id={frameTool.id} {...reveal()} className="scroll-mt-24">
             <ToolCard tool={frameTool} />
           </motion.div>
         </div>

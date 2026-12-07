@@ -11,7 +11,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
   const { shot, stats, url, preview } = tool;
 
   return (
-    <div className={`glass h-full rounded-[2rem] p-2.5 ${preview ? 'md:grid md:grid-cols-2 md:items-center' : ''}`}>
+    <div className="glass h-full rounded-[2rem] p-2.5">
       {shot && (
         <button
           type="button"
@@ -45,9 +45,16 @@ export default function ToolCard({ tool }: { tool: Tool }) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`打开 ${tool.name} 网页版（新标签页）`}
           className="group relative block overflow-hidden rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
         >
-          <img {...preview} loading="lazy" decoding="async" className="block h-auto w-full" />
+          <img
+            {...preview}
+            sizes="(min-width: 1152px) 1084px, (min-width: 768px) calc(100vw - 68px), calc(100vw - 60px)"
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-2 text-xs font-medium text-white transition-colors group-hover:bg-black">
             打开网页版
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -68,7 +75,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
           <p className="text-white/55 text-[15px]">{tool.tagline}</p>
         </div>
 
-        <ul className="grid gap-3">
+        <ul className={`grid gap-3 ${preview ? 'md:grid-cols-2 md:gap-x-8' : ''}`}>
           {tool.features.map(feature => (
             <li key={feature} className="flex items-start gap-3 text-white/75 text-[14px] leading-relaxed">
               <span className="mt-0.5 w-5 h-5 rounded-full icon-tile flex items-center justify-center shrink-0">

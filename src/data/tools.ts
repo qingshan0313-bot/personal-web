@@ -17,7 +17,7 @@ export interface Tool {
   features: string[];
   stats?: { value: string; label: string }[];
   url?: string;
-  preview?: { src: string; alt: string; width: number; height: number };
+  preview?: { src: string; srcSet: string; alt: string; width: number; height: number };
 }
 
 export const toolsData: Tool[] = [
@@ -86,9 +86,10 @@ export const frameTool: Tool = {
   ],
   url: "https://framestudiobyqs.cloud.run/",
   preview: {
-    src: "/images/tools/frame-home.jpg",
-    alt: "Frame 素材工具台主页，含工作台入口和视频画幅预览",
-    width: 1424,
-    height: 525,
+    src: "/images/tools/frame-workbench-1280.webp",
+    srcSet: "/images/tools/frame-workbench-640.webp 640w, /images/tools/frame-workbench-1280.webp 1280w, /images/tools/frame-workbench-1920.webp 1920w",
+    alt: "Frame 素材工具台首页，展示侧栏、视频画幅预览和工作台中的工具卡片",
+    width: 1280,
+    height: 930,
   },
 };
